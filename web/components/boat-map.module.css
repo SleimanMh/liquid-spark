@@ -1,0 +1,57 @@
+.map {
+  flex: 1;
+  min-height: 0;
+  z-index: 0;
+  background: #cfe3ea;
+  font: inherit;
+}
+.map :global(.leaflet-control-attribution) {
+  font-size: 11px;
+}
+.follow {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 1;
+  min-height: 44px;
+  padding: 0 14px;
+  border-radius: 10px;
+  background: var(--card);
+  box-shadow: 0 1px 5px #0004;
+  color: var(--teal);
+  font-size: 15px;
+  font-weight: 600;
+}
+
+/* The boat glides between readings, except while the map itself is zooming. */
+.boat {
+  transition: transform 1s linear;
+}
+:global(.leaflet-zoom-anim) .boat {
+  transition: none;
+}
+.boat svg {
+  display: block;
+  width: 44px;
+  height: 44px;
+  filter: drop-shadow(0 1px 2px #0006);
+  transition: rotate 1s linear;
+}
+.boat path {
+  fill: var(--teal);
+  stroke: #fff;
+  stroke-width: 2.5;
+  stroke-linejoin: round;
+}
+.boat[data-state="stopped"] path {
+  fill: var(--stop);
+}
+.boat[data-state="lost"] path {
+  fill: #6b7783;
+}
+@media (prefers-reduced-motion: reduce) {
+  .boat,
+  .boat svg {
+    transition: none;
+  }
+}

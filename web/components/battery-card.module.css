@@ -1,0 +1,61 @@
+.card {
+  display: grid;
+  grid-template-columns: 72px 1fr auto;
+  align-items: center;
+  column-gap: 14px;
+  padding: 12px 16px 12px 12px;
+  border-radius: 14px;
+  background: var(--card);
+}
+.card svg {
+  grid-area: 1 / 1;
+  width: 72px;
+  height: 72px;
+  transform: rotate(-90deg);
+}
+.card circle {
+  fill: none;
+  stroke-width: 7;
+}
+.back {
+  stroke: #e3e7ed;
+}
+.ring {
+  stroke: var(--green);
+  transition: stroke-dasharray 0.6s;
+}
+.card[data-low] .ring {
+  stroke: #d2600a;
+}
+.percent {
+  grid-area: 1 / 1;
+  text-align: center;
+  font-size: 16px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.card h2 {
+  font-size: 17px;
+}
+.note {
+  color: var(--muted);
+  font-size: 14px;
+}
+.card[data-low] .note {
+  color: var(--amber);
+}
+.facts {
+  display: grid;
+  gap: 4px;
+  text-align: right;
+}
+.facts dt {
+  color: var(--muted);
+  font-size: 13px;
+}
+.facts dd {
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
+}

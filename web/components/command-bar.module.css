@@ -1,0 +1,14 @@
+.bar {
+  align-self: end;
+  width: 100%;
+}
+.bar p {
+  min-height: 21px;
+  margin-bottom: 8px;
+  color: var(--muted);
+  font-size: 15px;
+  text-align: center;
+}
+.bar p[data-warn] {
+  color: var(--stop);
+}
